@@ -89,7 +89,7 @@ public class MemoController {
         }
     }
 
-    @GetMapping("/search")
+    @GetMapping("/search/in-memory")
     public List<MemoResponse> search(
             @RequestParam(name = "keyword") String keyword) {
 
@@ -102,7 +102,7 @@ public class MemoController {
 
     }
 
-    @GetMapping("/searchv2")
+    @GetMapping("/search/db")
     public List<MemoResponse> search(
             @RequestParam(name = "keyword") String keyword,
             @RequestParam(name = "page", defaultValue = "0") int page,
