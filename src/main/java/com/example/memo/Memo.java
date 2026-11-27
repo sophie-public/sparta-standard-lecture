@@ -18,12 +18,26 @@ public class Memo {
 
     protected Memo() {}
     public Memo(String title, String content) {
+        validateTitle(title);
         this.title = title;
         this.content = content;
     }
 
     public void update(String title, String content) {
+        validateTitle(title);
         this.title = title;
         this.content = content;
     }
+
+    // 5-2-1. Memo클래스에서 요구사항 구현
+    private void validateTitle(String title) {
+        if (title == null || title.isBlank()) {
+            throw new IllegalArgumentException("제목을 입력해주세요.");
+        }
+
+        if (title.length() > 50) {
+            throw new IllegalArgumentException("제목은 최대 50글자까지 가능합니다.");
+        }
+    }
+
 }
