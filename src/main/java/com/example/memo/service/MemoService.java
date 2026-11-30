@@ -1,9 +1,9 @@
 package com.example.memo.service;
 
-import com.example.memo.Memo;
-import com.example.memo.MemoRepository;
-import com.example.memo.MemoRequest;
-import com.example.memo.MemoResponse;
+import com.example.memo.domain.Memo;
+import com.example.memo.repository.MemoRepository;
+import com.example.memo.dto.MemoRequest;
+import com.example.memo.dto.MemoResponse;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;

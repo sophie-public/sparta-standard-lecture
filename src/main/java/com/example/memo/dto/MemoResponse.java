@@ -1,4 +1,6 @@
-package com.example.memo;
+package com.example.memo.dto;
+
+import com.example.memo.domain.Memo;
 
 public record MemoResponse(
         Long id,

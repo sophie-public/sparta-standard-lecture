@@ -1,13 +1,10 @@
 package com.example.memo.api;
 
-import com.example.memo.Memo;
-import com.example.memo.MemoRepository;
-import com.example.memo.MemoRequest;
-import com.example.memo.MemoResponse;
+import com.example.memo.repository.MemoRepository;
+import com.example.memo.dto.MemoRequest;
+import com.example.memo.dto.MemoResponse;
 import com.example.memo.service.MemoService;
 import jakarta.validation.Valid;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;

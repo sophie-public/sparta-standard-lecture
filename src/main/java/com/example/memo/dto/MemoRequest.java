@@ -1,4 +1,4 @@
-package com.example.memo;
+package com.example.memo.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

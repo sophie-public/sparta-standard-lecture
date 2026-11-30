@@ -1,9 +1,8 @@
-package com.example.memo;
+package com.example.memo.initializer;
 
+import com.example.memo.repository.MemoRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
-
-import java.util.List;
 
 @Component
 public class MemoDummyData implements CommandLineRunner {
@@ -16,8 +15,8 @@ public class MemoDummyData implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        for(int i=1; i<=60; i++) {
-            repository.save(new Memo("Test " + i, "Test용 메모"));
-        }
+//        for(int i=1; i<=60; i++) {
+//            repository.save(new Memo("Test " + i, "Test용 메모"));
+//        }
     }
 }

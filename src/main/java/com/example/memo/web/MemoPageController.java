@@ -1,10 +1,8 @@
 package com.example.memo.web;
 
-import com.example.memo.MemoRepository;
-import com.example.memo.MemoResponse;
+import com.example.memo.repository.MemoRepository;
+import com.example.memo.dto.MemoResponse;
 import com.example.memo.service.MemoService;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
