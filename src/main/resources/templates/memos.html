@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>나의 메모</title>
+</head>
+<body>
+<h1>나의 메모</h1>
+<article th:each="memo : ${memos}">
+    <h2 th:text="${memo.title}">메모 제목</h2>
+    <p th:text="${memo.content}">메모 내용</p>
+</article>
+</body>
+</html>
