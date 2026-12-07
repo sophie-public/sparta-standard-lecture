@@ -68,11 +68,25 @@ public class MemoDummyData implements CommandLineRunner {
         System.out.println("comment.getContent() = " + comment.getContent());
 
         System.out.println("=== 메모 조회 ===");
+        //System.out.println(comment.getMemo().getTitle());
         // lv 1.
         //Memo memo = memoRepository.findById(comment.getMemoId()).orElseThrow();
         // System.out.println(memo.getTitle());
-        // lv 2.
-        System.out.println(comment.getMemo().getTitle());
+        // lv.2, lv.4
+        //System.out.println(comment.getMemo().getTitle());
+
+        System.out.println("=== getMemo() ===");
+        Memo memo = comment.getMemo();
+
+        System.out.println("=== getId() ===");
+        System.out.println(memo.getId());
+
+        System.out.println("=== getTitle() ===");
+        System.out.println(memo.getTitle());
+
+        System.out.println("=== getContent() ===");
+        System.out.println(memo.getContent());
+
 
     }
 }
@@ -119,4 +133,29 @@ query test
     DELETE FROM memo WHERE id = 1;
     // 오류 확인해보기
 
+ */
+
+/* lv.4
+         Hibernate:
+            select
+                mc1_0.id,
+                mc1_0.content,
+                m1_0.id,
+                m1_0.content,
+                m1_0.title
+            from
+                memo_comment mc1_0
+            left join
+                memo m1_0
+                    on m1_0.id=mc1_0.memo_id
+            where
+                mc1_0.id=?
+ */
+
+/* v5.0 EXPLAIN ANALYZE
+    EXPLAIN ANALYZE
+    SELECT m.id, m.title, c.content
+    FROM memo m
+    LEFT JOIN memo_comment c ON m.id = c.memo_id
+    WHERE m.id = 1;
  */
