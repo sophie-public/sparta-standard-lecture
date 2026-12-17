@@ -20,6 +20,7 @@ public class MemoService {
 
     public MemoService(MemoRepository repository) {
         this.repository = repository;
+        System.out.println("MemoService 생성");
     }
 
     // 3-3-4. 최대 조회개수 50 -> 30으로 변경.

@@ -28,6 +28,7 @@ public class MemoController {
 
         this.repository = repository;
         this.service = service;
+        System.out.println("MemoController 생성");
     }
 
     // CRUD
