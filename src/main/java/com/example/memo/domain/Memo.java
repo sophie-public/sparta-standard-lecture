@@ -28,7 +28,6 @@ public class Memo {
         this.content = content;
     }
 
-    // 5-2-1. Memo클래스에서 요구사항 구현
     private void validateTitle(String title) {
         if (title == null || title.isBlank()) {
             throw new IllegalArgumentException("제목을 입력해주세요.");

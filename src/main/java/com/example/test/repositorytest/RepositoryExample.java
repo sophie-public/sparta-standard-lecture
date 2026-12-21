@@ -11,7 +11,6 @@ import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 
 public class RepositoryExample {
     public static void main(String[] args) {
-        // 1. Hibernate 초기화
         StandardServiceRegistry registry =
                 new StandardServiceRegistryBuilder()
                         .applySetting("hibernate.connection.driver_class", "org.h2.Driver")
@@ -31,18 +30,15 @@ public class RepositoryExample {
             try (EntityManagerFactory factory =
                          metadata.buildSessionFactory()) {
 
-                // 2. Repository 객체 생성
                 ManualMemoRepository memoRepository =
                         new ManualMemoRepository(factory);
                 ManualUserRepository userRepository =
                         new ManualUserRepository(factory);
 
-                // 3. 메모와 회원 저장
                 Memo memo = memoRepository.save(
                         new Memo("Spring 공부", "EntityManager 사용해보기"));
                 User user = userRepository.save(new User("홍길동"));
 
-                // 4. 메모와 회원 조회
                 Long memoId = memo.getId();
                 Long userId = user.getId();
 
@@ -62,7 +58,6 @@ public class RepositoryExample {
                     System.out.println(foundUser.getName());
                 }
 
-                // 5. 메모와 회원 삭제
                 memoRepository.deleteById(memoId);
                 userRepository.deleteById(userId);
 
@@ -74,7 +69,6 @@ public class RepositoryExample {
         } finally {
             StandardServiceRegistryBuilder.destroy(registry);
         }
-
 
     }
 }

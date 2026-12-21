@@ -17,11 +17,8 @@ import java.util.List;
 public class MemoController {
 
     private final MemoRepository repository;
-    // 3-2-1. 서비스 추가
     private final MemoService service;
 
-    // 생성자 주입
-    // 3-2-1. 서비스 주입
     public MemoController(
             MemoRepository repository,
             MemoService service) {
@@ -31,31 +28,23 @@ public class MemoController {
         System.out.println("MemoController 생성");
     }
 
-    // CRUD
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    // 생성 성공시 : 201 Created 반환
     public MemoResponse create(
             @Valid @RequestBody MemoRequest request) {
-        // 3-4-2. 나머지 CRUD -> service로 변경
         return service.create(request);
     }
 
-    // read
-    // 3-4-2. findAll -> service로 이관
     @GetMapping
     public List<MemoResponse> findAll() {
         return service.findAll();
     }
 
-    // 1-read
     @GetMapping("/{id}")
     public MemoResponse findOne(@PathVariable Long id){
         return service.findOne(id);
     }
 
-    // update
-    // 2번 메모를 가져와서 내가 json에 써놓은 title과 content로 바꿔줘.
     @PutMapping("/{id}")
     @Transactional
     public MemoResponse update(
@@ -64,15 +53,11 @@ public class MemoController {
         return service.update(id, request);
     }
 
-    // delete
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    // 204 No content
     public void delete(@PathVariable Long id) {
-        // 일단 db에 존재하는지 확인
         service.delete(id);
     }
-
 
     @GetMapping("/search/in-memory")
     public List<MemoResponse> search(
@@ -80,7 +65,6 @@ public class MemoController {
         return service.searchInMemory(keyword);
     }
 
-    // 3-2-2. search 메서드 변경하기
     @GetMapping("/search/db")
     public List<MemoResponse> search(
             @RequestParam(name = "keyword") String keyword,

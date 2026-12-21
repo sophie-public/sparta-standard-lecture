@@ -30,12 +30,8 @@ dependencies {
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 	testAnnotationProcessor 'org.projectlombok:lombok'
 
-	// build tools
 	developmentOnly 'org.springframework.boot:spring-boot-devtools'
-	// lombok valid, notblank
-	implementation 'org.springframework.boot:spring-boot-starter-validation' // lombok @Valid, @NotBlank
-
-	// thymeleaf 의존성 추가
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
 
 	implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
 }

@@ -11,9 +11,6 @@ import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 
 public class JpaExample {
     public static void main(String[] args) {
-        // 1. Hibernate 설정
-        // application.properties의 H2설정과 비슷한 역할을 함.
-        // 우리는 지금 이 main코드에서 딱 EntityManager를 써보는걸 할거니까 일단 이 코드에서 로드해오자.
         StandardServiceRegistry registry =
                 new StandardServiceRegistryBuilder()
                         .applySetting("hibernate.connection.driver_class", "org.h2.Driver")
@@ -24,24 +21,18 @@ public class JpaExample {
                         .applySetting("hibernate.show_sql", "true")
                         .build();
 
-
         try {
 
-            // Memo의 매핑 정보를 읽어오기
-            // .addAnnotatedClass -> Hibernate가 관리할 엔티티를 딱 지정하기 (Memo.class)
-            // buildMetadata() -> Memo클래스에 선언된 매핑 정보를 읽어서,
-            //                    Hibernate가 사용할 정보로 만들어버리기..
             Metadata metadata = new MetadataSources(registry)
                     .addAnnotatedClass(Memo.class)
                     .buildMetadata();
 
             var mapping = metadata.getEntityBinding(Memo.class.getName());
-            System.out.println(mapping.getTable().getName()); // Memo
-            System.out.println(mapping.getIdentifierProperty().getName()); // id
+            System.out.println(mapping.getTable().getName());
+            System.out.println(mapping.getIdentifierProperty().getName());
 
-            // EntityManager를 생성
             try (EntityManagerFactory factory =
-                         metadata.buildSessionFactory(); // Hibernate 사용할 준비.
+                         metadata.buildSessionFactory();
                 EntityManager entityManager =
                         factory.createEntityManager()) {
                 EntityTransaction tx = entityManager.getTransaction();
@@ -59,12 +50,8 @@ public class JpaExample {
                     throw e;
                 }
 
-                // 메모 조회
                 Long id = memo.getId();
-                entityManager.clear(); // EntityManager가 현재 관리중인 객체 분리
-                // 하나의 코드에서 지금 은 insert -> select하는데 insert가 과거에 되었다고 치고
-                // 객체랑 db랑 분리를 해놓자. 그다음에 조회를해야 이게 우리가 만든애가 조회된게아니고
-                // 실제 db에서 가져왔구나~ 인지할수 있으니까.
+                entityManager.clear();
 
                 Memo found = entityManager.find(Memo.class, id);
                 System.out.println(found.getId());
@@ -72,7 +59,6 @@ public class JpaExample {
                 System.out.println(found.getContent());
 
             }
-
 
         } finally {
             StandardServiceRegistryBuilder.destroy(registry);

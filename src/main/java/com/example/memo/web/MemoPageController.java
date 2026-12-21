@@ -18,10 +18,8 @@ import java.util.List;
 public class MemoPageController {
 
     private final MemoRepository repository;
-    //3-3-1. MemoService 주입
     private final MemoService service;
 
-    // 3-3-1. 생성자 주입 (service)
     public MemoPageController(
             MemoRepository repository,
             MemoService service) {
@@ -31,14 +29,12 @@ public class MemoPageController {
 
     @GetMapping
     public String showMemos(Model model) {
-        // View의 이름으로, templates/memos.html을 사용해서 화면을 만듦.
         List<MemoResponse> memos = repository.findAll().stream().map(MemoResponse::from).toList();
         model.addAttribute("memos", memos);
 
         return "memos";
     }
 
-    // 3-2-2. search 메서드 변경
     @GetMapping("/search")
     public String search(
             @RequestParam(name = "keyword") String keyword,
@@ -53,21 +49,7 @@ public class MemoPageController {
                     "page는 0 이상, size는 1 이상이어야 합니다."
             );
         }
-        // 3-2-2. 주석처리 및 service호출로 바꾸기.
         List<MemoResponse> memos = service.search(keyword, page, size);
-        /*
-                int searchSize = Math.min(size, 50);
-
-                // size -> searchSize
-                PageRequest pageRequest = PageRequest.of(
-                        page, searchSize, Sort.by("id").ascending()
-                );
-
-                List<MemoResponse> memos = repository.findByTitleContaining(keyword, pageRequest)
-                        .stream()
-                        .map(MemoResponse::from)
-                        .toList();
-        */
         model.addAttribute("memos", memos);
         model.addAttribute("keyword", keyword);
         model.addAttribute("page", page);

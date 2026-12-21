@@ -23,13 +23,10 @@ public class MemoService {
         System.out.println("MemoService 생성");
     }
 
-    // 3-3-4. 최대 조회개수 50 -> 30으로 변경.
     @Transactional
     public List<MemoResponse> search(
         String keyword, int page, int size
     ) {
-        // 3-3-4. 50-> 30으로 변경
-        // int searchSize = Math.min(size, 50);
         int searchSize = Math.min(size, 30);
 
         PageRequest pageRequest = PageRequest.of(
@@ -43,7 +40,6 @@ public class MemoService {
 
     }
 
-    // 3-4-2. findAll 추가
     public List<MemoResponse> findAll() {
         return repository.findAll().stream()
                 .map(MemoResponse::from)
@@ -67,8 +63,6 @@ public class MemoService {
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "그런 id의 메모는 없습니다."));
 
-        // dirty checking -> JPA의 변경감지로 자동으로 DB에 반영되도록 함.
-        // @Transactional annotation이 있기 때문에 가능.
         memo.update(request.title(), request.content());
         return MemoResponse.from(memo);
     }
@@ -85,7 +79,6 @@ public class MemoService {
                 .toList();
     }
 
-
     private void extracted(Long id) {
         if(!repository.existsById(id)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "삭제하는데 메모가없대.");
@@ -93,7 +86,6 @@ public class MemoService {
     }
 
     @Transactional
-    // delete는 DB조회, delete 두 번 실행. 하나의 원자단위로 실행되어야 함.
     public void delete(Long id) {
         extracted(id);
         repository.deleteById(id);
