@@ -1,4 +1,4 @@
-package com.example.memo.api;
+package com.example.memo.controller;
 
 import com.example.memo.repository.MemoRepository;
 import com.example.memo.dto.MemoRequest;
