@@ -21,7 +21,6 @@ public class MemoApplication {
 		for (String name : context.getBeanDefinitionNames()) {
 			System.out.println(name);
 		}
-		System.out.println(context.getBeanFactory().getBeanDefinition("memoCheck"));
 
 		Object repository = context.getBean("memoRepository");
 
@@ -38,8 +37,6 @@ public class MemoApplication {
 		MemoService d = context.getBean(MemoService.class);
 		System.out.println("Bean 조회 = " + (c == d));
 
-		MemoCheck check = context.getBean(MemoCheck.class);
-		System.out.println("생성자 주입 = " + (check.service == c));
 
 	}
 
